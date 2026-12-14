@@ -1,0 +1,690 @@
+/* =========================================
+   1. ROOT VARIABLES & RESET
+========================================= */
+
+:root {
+    --bg: #1a1a2d;
+    --accent: #08c4bd;
+    --blue: #168da0;
+    --border: #24365f;
+    --white: #fff;
+    --text-muted: #9ba8c4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    position: relative;
+    /* overflow: hidden; */
+    background: var(--bg);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+    z-index: 0;
+}
+
+.circle-1 {
+    height: 550px;
+    width: 550px;
+    background: linear-gradient(#1a1a2d, rgb(255, 115, 0), rgb(202, 0, 34));
+    transform: translate(110px, 94px);
+}
+
+.circle-2 {
+    height: 650px;
+    width: 650px;
+    background: linear-gradient(#2196f3, violet, rgb(202, 0, 34), #1a1a2d);
+    transform: translate(770px, 300px);
+}
+
+.circle-3 {
+    height: 550px;
+    width: 550px;
+    background: linear-gradient(#1a1a2d, rgb(255, 115, 0), rgb(202, 0, 34));
+    transform: translate(110px, 700px);
+}
+
+.circle-4 {
+    height: 650px;
+    width: 650px;
+    background: linear-gradient(#2196f3, violet, rgb(202, 0, 34), #1a1a2d);
+    transform: translate(770px, 1000px);
+}
+
+.circle {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* =========================================
+   2. PAGE LAYOUT
+========================================= */
+
+.page-shell {
+    min-height: 100vh;
+}
+
+.main {
+    /* border: 1px solid black; */
+    box-shadow: 1px 25px 45px black;
+    backdrop-filter: blur(18px);
+    border-radius: 50px;
+    width: min(1100px, calc(100% - 40px));
+    margin: auto;
+    padding: 36px 50px 64px;
+}
+
+.main h1 {
+    margin: 0 0 39px;
+    font-size: 30px;
+    line-height: 1.2;
+    letter-spacing: -.7px;
+}
+
+/* =========================================
+   3. HEADER
+========================================= */
+
+.header {
+    width: min(1100px, calc(100% - 40px));
+    min-height: 98px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 26px;
+}
+
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    background: white;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.logo-mark {
+    width: auto;
+    height: 46px;
+    padding: 0 8px;
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+    background: white;
+    color: #08132c;
+    font-size: 42px;
+    line-height: 1;
+}
+
+.logo sup {
+    font-size: 17px;
+    letter-spacing: 0;
+}
+
+
+/* DESKTOP NAVIGATION */
+
+.desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.desktop-nav a {
+    transition: color .2s;
+}
+
+.desktop-nav a:hover {
+    color: var(--accent);
+}
+
+.desktop-nav i {
+    color: var(--accent);
+    font-size: 18px;
+    font-style: normal;
+}
+
+
+/* =========================================
+   4. HEADER ACTIONS & SEARCH
+========================================= */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.search {
+    width: 184px;
+    height: 40px;
+    padding: 0 13px 0 16px;
+    display: flex;
+    align-items: center;
+    border: 2px solid rgba(255, 255, 255, 0.214);
+    border-radius: 24px;
+    transition: border-color .2s, box-shadow .2s;
+    background: rgba(255, 255, 255, 0.075);
+}
+
+/* .search:focus-within {
+    box-shadow: 0 0 8px #08c4bd30;
+} */
+
+.search input {
+    text-decoration: none;
+    outline: none;
+    background: none;
+    width: 100%;
+    min-width: 0;
+    border: none;
+    color: white;
+    font-size: 14px;
+}
+
+.search input::placeholder {
+    color: white;
+    opacity: 0.6;
+}
+
+.search button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login {
+    padding: 11px 18px;
+    text-decoration: none;
+    border-radius: 24px;
+    background: var(--blue);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 300ms ease-in-out 0s;
+    background: rgba(0, 0, 0, 0.252);
+    box-shadow: 1px 3px 5px rgb(0, 0, 0);
+    border: 2px solid rgba(0, 0, 0, 0.214);
+}
+
+.login:hover {
+    background: none;
+    box-shadow: none;
+    border: 2px solid rgba(0, 0, 0, 0.214);
+}
+
+
+/* =========================================
+   5. MOBILE NAVIGATION
+========================================= */
+
+.menu-toggle,
+.mobile-nav {
+    display: none;
+}
+
+.menu-toggle {
+    padding: 9px 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+}
+
+.menu-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.mobile-nav a {
+    transition: color .2s;
+}
+
+.mobile-nav a:hover {
+    color: var(--accent);
+}
+
+
+/* =========================================
+   6. MOVIE GRID
+========================================= */
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px 15px;
+}
+
+.movie-card {
+    min-width: 0;
+    cursor: pointer;
+    transition: transform .2s ease;
+    /* border: 1px solid black; */
+    padding: 15px;
+    border-radius: 25px;
+}
+
+
+/* =========================================
+   7. MOVIE POSTER
+========================================= */
+
+.poster {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #14203d;
+    isolation: isolate;
+    transition: transform .2s, filter .2s;
+    cursor: pointer;
+}
+
+/* Actual MongoDB poster image */
+
+.poster img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 1.5s ease,
+        transform 0.35s ease;
+    opacity: 0;
+}
+
+/* Show image after loading */
+
+.poster img.loaded {
+    opacity: 1;
+}
+
+/* Loading animation */
+
+.poster:not(:has(img.loaded)) {
+    background: linear-gradient(110deg,
+            #14203d 8%,
+            #203254 18%,
+            #14203d 33%);
+
+    background-size: 200% 100%;
+    animation: poster-loading 1.5s linear infinite;
+}
+
+@keyframes poster-loading {
+    to {
+        background-position-x: -200%;
+    }
+}
+
+/* Stop animation if image fails */
+
+.poster:has(img.image-error) {
+    animation: none;
+    background: #14203d;
+}
+
+/* Hover effect */
+
+.movie-card:hover {
+    box-shadow: 1px 25px 45px black;
+    transition: all 300ms ease-in-out;
+    transform: scale(1.1);
+    filter: brightness(1.1);
+}
+
+/* .poster:hover img {
+    transform: scale(1.06);
+} */
+
+
+/* Dark gradient overlay */
+
+.poster::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top,
+            rgba(0, 0, 0, .75),
+            transparent 45%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+
+/* Play icon */
+
+.poster::before {
+    content: "▶";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(.7);
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    padding-left: 3px;
+    border-radius: 50%;
+    /* background: var(--accent); */
+    backdrop-filter: blur(15px);
+    color: #000000;
+    font-size: 19px;
+    opacity: 0;
+    z-index: 2;
+    transition: .25s ease;
+}
+
+.movie-card:hover .poster::before {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+
+/* =========================================
+   8. MOVIE YEAR BADGE
+========================================= */
+
+.year {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    z-index: 3;
+    padding: 4px 9px;
+    border-radius: 15px;
+    backdrop-filter: blur(15px);
+    font-size: 11px;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   9. MOVIE TITLE & RATING
+========================================= */
+
+.movie-card h2 {
+    margin-top: 11px;
+    margin-bottom: 0px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 500;
+    color: #e6ebf5;
+    transition: color .2s;
+}
+
+.movie-card:hover h2 {
+    color: var(--accent);
+}
+
+.movie-card p {
+    margin: 0;
+    text-align: center;
+    font-size: 12px;
+    color: #f5c45e;
+}
+
+
+/* =========================================
+   10. LOADING & EMPTY STATES
+========================================= */
+
+.loading-message,
+.movie-grid>p {
+    grid-column: 1 / -1;
+    padding: 35px 10px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+
+/* =========================================
+   11. PAGINATION
+========================================= */
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin: 45px 0 20px;
+}
+
+.login {
+    padding: 11px 18px;
+    border-radius: 24px;
+    background: var(--blue);
+    font-size: 14px;
+    color: white;
+    text-decoration: none;
+    transition: all 300ms ease-in-out 0s;
+    background: rgba(0, 0, 0, 0.252);
+    box-shadow: 1px 3px 5px rgb(0, 0, 0);
+    border: 2px solid rgba(0, 0, 0, 0.214);
+}
+
+.login:hover {
+    background: none;
+    box-shadow: none;
+    border: 2px solid rgba(0, 0, 0, 0.214);
+}
+
+.pagination button {
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 13px;
+    cursor: pointer;
+    color: white;
+    text-decoration: none;
+    transition: all 300ms ease-in-out 0s;
+    background: rgba(0, 0, 0, 0.252);
+    box-shadow: 1px 3px 5px rgb(0, 0, 0);
+    border: 2px solid rgba(0, 0, 0, 0.214);
+}
+
+.pagination button:hover:not(:disabled) {
+    background: none;
+    box-shadow: none;
+    border: 2px solid rgba(0, 0, 0, 0.214);
+}
+
+.pagination button:disabled {
+    background: none;
+    box-shadow: none;
+    border: 2px solid rgba(0, 0, 0, 0.214);
+    cursor: not-allowed;
+}
+
+#page-number {
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   12. RESPONSIVE - TABLET
+========================================= */
+
+@media(max-width: 1050px) {
+
+    .desktop-nav {
+        gap: 22px;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 28px 16px;
+    }
+
+}
+
+
+/* =========================================
+   13. RESPONSIVE - MOBILE
+========================================= */
+
+@media(max-width: 760px) {
+
+    .header {
+        min-height: 82px;
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        font-size: 29px;
+    }
+
+    .logo-mark {
+        width: 47px;
+        height: 40px;
+        font-size: 36px;
+    }
+
+    .desktop-nav,
+    .header-actions {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .mobile-nav.open {
+        width: calc(100% - 40px);
+        margin: 0 auto 20px;
+        padding: 17px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #0c1734;
+    }
+
+    .mobile-nav input {
+        width: 100%;
+        padding: 10px 13px;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        outline: 0;
+        background: transparent;
+        color: white;
+    }
+
+    .mobile-nav input:focus {
+        border-color: var(--accent);
+    }
+
+    .main {
+        padding-top: 25px;
+    }
+
+    .main h1 {
+        margin-bottom: 28px;
+        font-size: 26px;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 25px 14px;
+    }
+
+    .movie-card h2 {
+        font-size: 12px;
+    }
+
+    .pagination {
+        margin-top: 35px;
+    }
+
+}
+
+
+/* =========================================
+   14. RESPONSIVE - SMALL MOBILE
+========================================= */
+
+@media(max-width: 480px) {
+
+    .page-shell {
+        border-right-width: 5px;
+    }
+
+    .header,
+    .main {
+        width: calc(100% - 28px);
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 13px;
+    }
+
+    .movie-card h2 {
+        font-size: 12px;
+    }
+
+    .poster::before {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .movie-card .year {
+        font-size: 10px;
+        padding: 3px 7px;
+    }
+
+    .pagination button {
+        padding: 9px 13px;
+    }
+
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Soap2Day — Top Rated Movies</title>
+    <link rel="stylesheet" href="./new_styles.css" />
+</head>
+
+<body>
+    <div class="page-shell">
+        <header class="header">
+            <a class="logo" href="#">
+                <span class="logo-mark">S</span>
+                <span>OAP<sup>2</sup>DAY</span>
+            </a>
+            <nav class="desktop-nav">
+                <a href="#">Home</a><a href="#">Movies <i>⌄</i></a><a href="#">TV Series <i>⌄</i></a><a href="#">Genres
+                    <i>⌄</i></a>
+            </nav>
+            <div class="header-actions">
+                <label class="search"><input type="search" placeholder="Search..." /><button aria-label="Search">
+                        ⌕
+                    </button></label><button class="login">Login</button>
+            </div>
+            <button class="menu-toggle" aria-expanded="false">Menu</button>
+        </header>
+        <nav class="mobile-nav" id="mobileNav">
+            <a href="#">Home</a><a href="#">Movies</a><a href="#">TV Series</a><a href="#">Genres</a><input
+                type="search" placeholder="Search..." /><button class="login">
+                Login
+            </button>
+        </nav>
+        <main class="main">
+            <h1>Top Rated Movies</h1>
+            <section class="movie-grid">
+
+                <article class="movie-card">
+                    <a class="poster batman" href="#">
+                        <div class="poster-copy">
+                            <small>DC COMICS</small><strong>BATMAN</strong><b>KNIGHTFALL</b><small class="part">PART
+                                1</small>
+                        </div>
+                        <span class="year">2026</span>
+                    </a>
+                    <h2>Batman: Knightfall Part 1: Knightfall</h2>
+                </article>
+
+            </section>
+        </main>
+    </div>
+    <script>
+        const toggle = document.querySelector(".menu-toggle");
+        const nav = document.querySelector(".mobile-nav");
+        toggle.addEventListener("click", () => {
+            nav.classList.toggle("open");
+            toggle.setAttribute("aria-expanded", nav.classList.contains("open"));
+        });
+    </script>
+</body>
+
+</html>

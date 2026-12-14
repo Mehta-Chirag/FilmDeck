@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>FilmDeck — Top Rated Movies</title>
+
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/movie-details.css" />
+</head>
+
+<body>
+  <div class="circle circle-1"></div>
+  <div class="circle circle-2"></div>
+  <div class="circle circle-3"></div>
+  <div class="circle circle-4"></div>
+
+  <div class="page-shell page">
+
+    <!-- HEADER -->
+    <header class="header">
+
+      <a class="logo">
+        <span class="logo-mark">Film</span>
+        <span>DECK</span>
+      </a>
+
+      <!-- DESKTOP NAVIGATION -->
+      <nav class="desktop-nav">
+        <!-- <a href="#">Home</a> -->
+        <!-- <a href="#">Movies <i>⌄</i></a>
+        <a href="#">TV Series <i>⌄</i></a>
+        <a href="#">Genres <i>⌄</i></a> -->
+      </nav>
+
+      <!-- HEADER ACTIONS -->
+      <div class="header-actions">
+
+        <label class="search">
+          <input type="search" id="search-input" placeholder="Search movies..." />
+
+          <button type="button" aria-label="Search">
+            ⌕
+          </button>
+        </label>
+
+        <button class="login">Login</button>
+
+      </div>
+
+      <button class="menu-toggle" aria-expanded="false">
+        Menu
+      </button>
+
+    </header>
+
+
+    <!-- MOBILE NAVIGATION -->
+    <nav class="mobile-nav" id="mobileNav">
+
+      <!-- <a href="#">Home</a>
+      <a href="#">Movies</a>
+      <a href="#">TV Series</a>
+      <a href="#">Genres</a> -->
+
+      <input type="search" id="mobile-search-input" placeholder="Search movies..." />
+
+      <button class="login">Login</button>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main" id="main-content">
+
+      <h1>Top Rated Movies</h1>
+
+      <!-- MOVIE GRID -->
+      <section class="movie-grid" id="movie-container">
+
+        <p class="loading-message">Loading movies...</p>
+
+      </section>
+
+
+      <!-- PAGINATION -->
+      <div class="pagination">
+
+        <button id="prev-btn" disabled>
+          Previous
+        </button>
+
+        <span id="page-number">1</span>
+
+        <button id="next-btn">
+          Next
+        </button>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <!-- JAVASCRIPT -->
+  <script src="/movie-details.js"></script>
+  <script src="/script.js"></script>
+</body>
+
+</html>

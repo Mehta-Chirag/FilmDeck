@@ -1,0 +1,292 @@
+/* =========================================
+   MOVIE DETAILS PAGE CSS
+   Separate from main styles.css
+========================================= */
+
+/* BACKGROUND */
+
+.page {
+    --movie-backdrop: none;
+    --backdrop-color: none;
+
+    background-image:
+        linear-gradient(to bottom,
+            transparent,
+            var(--backdrop-color)),
+        var(--movie-backdrop);
+
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* MAIN DETAILS LAYOUT */
+
+.details-layout {
+    max-width: 1200px;
+    margin: 1px auto 60px;
+    padding: 30px 20px;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 25px 35px;
+    border-radius: 20px;
+    box-shadow: 1px 25px 45px black;
+    backdrop-filter: blur(3px);
+}
+
+/* BACK BUTTON */
+
+.details-back-button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    text-decoration: none;
+    border-radius: 24px;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 300ms ease-in-out 0s;
+    background: rgba(0, 0, 0, 0.252);
+    box-shadow: 1px 3px 5px rgb(0, 0, 0);
+    border: 2px solid rgba(0, 0, 0, 0.214);
+    padding: 10px;
+}
+
+.details-back-button:hover {
+    background: none;
+    box-shadow: none;
+    border: 2px solid rgba(0, 0, 0, 0.214);
+}
+
+/* POSTER SECTION */
+
+.details-poster-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.details-poster {
+    display: block;
+    width: 200px;
+    height: 301px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* LIKE BUTTON */
+
+.details-like-button {
+    margin-top: 15px;
+    width: 200px;
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    background: #202e50;
+    color: white;
+    text-align: left;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.details-like-button:hover {
+    background: #293c64;
+}
+
+.details-plus {
+    color: #ffca00;
+    margin-right: 5px;
+}
+
+.details-arrow {
+    float: right;
+    color: #08bed2;
+}
+
+.details-like-button.details-liked {
+    background: #168da1;
+}
+
+/* MOVIE INFORMATION */
+
+.details-info {
+    padding-top: 0px;
+}
+
+.details-title {
+    font-size: 36px;
+    font-weight: 700;
+    margin-top: 0px;
+    color: white;
+}
+
+/* RATINGS AND MOVIE STATS */
+
+.details-stats {
+    display: flex;
+    align-items: center;
+    height: 55px;
+    gap: 13px;
+    margin-bottom: 21px;
+}
+
+.details-rating-circle {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: 2px solid #ffc400;
+    border-right-color: transparent;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffd000;
+}
+
+.details-stars {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-right: 16px;
+    border-right: 1px solid #34425c;
+}
+
+.details-stars span {
+    color: #ffc400;
+    font-size: 17px;
+    letter-spacing: -2px;
+}
+
+.details-stars small {
+    color: #91a6c6;
+    font-size: 10px;
+}
+
+.details-duration,
+.details-year {
+    color: #9ab4d6;
+    font-size: 13px;
+    padding-left: 3px;
+}
+
+.details-hd {
+    background: #ffc400;
+    color: #17213a;
+    font-weight: 700;
+    font-size: 10px;
+    padding: 3px 7px;
+    border-radius: 10px;
+}
+
+/* DESCRIPTION */
+
+.details-description {
+    color: #9dbce4;
+    font-size: 15.5px;
+    line-height: 25px;
+    margin-bottom: 19px;
+}
+
+.details-description strong {
+    color: #9dbce4;
+    font-weight: 700;
+}
+
+/* METADATA */
+
+.details-metadata {
+    color: #9bb9df;
+    font-size: 13.5px;
+    line-height: 20px;
+}
+
+.details-metadata-row span {
+    color: white;
+    margin-right: 3px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1150px) {
+
+    .details-layout {
+        margin-left: 30px;
+        margin-right: 30px;
+    }
+}
+
+@media (max-width: 850px) {
+
+    .details-layout {
+        grid-template-columns: 170px 1fr;
+        gap: 25px;
+    }
+
+    .details-poster,
+    .details-like-button {
+        width: 170px;
+    }
+
+    .details-poster {
+        height: 255px;
+    }
+
+    .details-title {
+        font-size: 30px;
+    }
+
+    .details-stats {
+        flex-wrap: wrap;
+        height: auto;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .details-layout {
+        margin-left: 18px;
+        margin-right: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .details-poster-section {
+        align-items: center;
+    }
+
+    .details-poster {
+        width: 210px;
+        height: 315px;
+    }
+
+    .details-like-button {
+        width: 210px;
+    }
+
+    .details-info {
+        padding-top: 0;
+    }
+
+    .details-title {
+        font-size: 29px;
+    }
+
+    .details-stats {
+        flex-wrap: wrap;
+        gap: 9px;
+    }
+
+    .details-socials {
+        margin-left: auto;
+    }
+
+    .details-description {
+        font-size: 14px;
+        line-height: 24px;
+    }
+}
